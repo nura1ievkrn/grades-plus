@@ -60,6 +60,11 @@ footer{padding:30px 0 40px;font-size:13px;color:var(--muted);border-top:1px soli
 footer a{color:#c9bcff}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;font-weight:600;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
+.ill{margin:12px 0 2px;max-width:340px}
+.ill svg{width:100%;height:auto;display:block;border-radius:14px}
+.storebox .big{font-size:17px;padding:15px 24px}
+details.more{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+details.more summary{cursor:pointer;color:#c9bcff;font-weight:600;font-size:14px;margin-bottom:12px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -98,12 +103,12 @@ footer a{color:#c9bcff}
         <div class="sub" data-t="once"></div>
         <ol class="steps">
           <li><span data-t="a1"></span>
-            <div class="copyrow"><textarea readonly class="code"></textarea><button class="btn primary copy" data-t="copy"></button></div></li>
-          <li data-t="a2"></li>
-          <li data-t="a3"></li>
+            <div class="copyrow"><textarea readonly class="code"></textarea><button class="btn primary copy" data-next="nextA" data-t="copy"></button></div></li>
+          <li><span data-t="a2"></span><figure class="ill" data-ill="aMenu"></figure></li>
+          <li><span data-t="a3"></span><figure class="ill" data-ill="aEdit"></figure></li>
         </ol>
         <div class="sub" data-t="daily"></div>
-        <ol class="steps"><li data-t="u1"></li><li data-t="aU2"></li></ol>
+        <ol class="steps"><li data-t="u1"></li><li><span data-t="aU2"></span><figure class="ill" data-ill="aUse"></figure></li></ol>
       </div>
 
       <!-- IPHONE -->
@@ -111,29 +116,37 @@ footer a{color:#c9bcff}
         <div class="sub" data-t="once"></div>
         <ol class="steps">
           <li><span data-t="i1"></span>
-            <div class="copyrow"><textarea readonly class="code"></textarea><button class="btn primary copy" data-t="copy"></button></div></li>
-          <li data-t="i2"></li>
-          <li data-t="i3"></li>
+            <div class="copyrow"><textarea readonly class="code"></textarea><button class="btn primary copy" data-next="nextI" data-t="copy"></button></div></li>
+          <li><span data-t="i2"></span><figure class="ill" data-ill="iShare"></figure></li>
+          <li><span data-t="i3"></span><figure class="ill" data-ill="iEdit"></figure></li>
         </ol>
         <div class="sub" data-t="daily"></div>
-        <ol class="steps"><li data-t="u1"></li><li data-t="iU2"></li></ol>
+        <ol class="steps"><li data-t="u1"></li><li><span data-t="iU2"></span><figure class="ill" data-ill="iUse"></figure></li></ol>
       </div>
 
       <!-- DESKTOP -->
       <div data-panel="desktop" hidden>
-        <div class="sub" data-t="dA"></div>
+        <div class="storebox" id="storebox" hidden>
+          <div class="sub" data-t="storeTitle"></div>
+          <a class="btn primary big" id="storeBtn" target="_blank" rel="noopener"></a>
+          <p class="note" data-t="storeNote"></p>
+          <div class="sub" data-t="orBookmark"></div>
+        </div>
+        <div class="sub" id="dA" data-t="dA"></div>
         <ol class="steps">
-          <li data-t="d1"></li>
-          <li><span data-t="d2"></span><br><a class="drag" id="drag" href="#">Grades+</a></li>
-          <li data-t="d3"></li>
+          <li><span id="d1"></span></li>
+          <li><span data-t="d2"></span><br><a class="drag" id="drag" href="#">Grades+</a><figure class="ill" data-ill="dDrag"></figure></li>
+          <li><span data-t="d3"></span><figure class="ill" data-ill="dUse"></figure></li>
         </ol>
-        <div class="sub" data-t="dB"></div>
-        <ol class="steps">
-          <li><span data-t="e1"></span><div class="copyrow"><a class="btn" href="download/grades-plus-chrome.zip" data-t="download"></a></div></li>
-          <li data-t="e2"></li>
-          <li data-t="e3"></li>
-          <li data-t="e4"></li>
-        </ol>
+        <details class="more">
+          <summary data-t="dB"></summary>
+          <ol class="steps">
+            <li><span data-t="e1"></span><div class="copyrow"><a class="btn" href="download/grades-plus-chrome.zip" data-t="download"></a></div></li>
+            <li data-t="e2"></li>
+            <li data-t="e3"></li>
+            <li data-t="e4"></li>
+          </ol>
+        </details>
       </div>
     </div>
   </section>
@@ -283,6 +296,112 @@ let lang = (() => { try { return localStorage.getItem("gp-lang"); } catch { retu
   || ((navigator.language || "").startsWith("ru") ? "ru" : (navigator.language || "").startsWith("kk") ? "kk" : (navigator.language || "").startsWith("en") ? "en" : "kk");
 let tab = device;
 
+// ---- Store links (null until published) ----
+const STORE = {
+  edge: null,   // e.g. "https://microsoftedge.microsoft.com/addons/detail/..."
+  opera: null,  // Opera Add-ons: also used by Yandex Browser
+  chrome: null  // Chrome Web Store (later)
+};
+const BROWSER = /YaBrowser/i.test(ua) ? "yandex" : /Edg\//.test(ua) ? "edge" : /OPR\//.test(ua) ? "opera" : /Firefox\//.test(ua) ? "firefox" : "chrome";
+const BROWSER_NAME = { yandex: "Яндекс.Браузер", edge: "Microsoft Edge", opera: "Opera", firefox: "Firefox", chrome: "Google Chrome" };
+const storeFor = b => b === "yandex" ? STORE.opera : STORE[b];
+
+Object.assign(T.kk, {
+  tBookmarked: "Бетбелгі қосылды", tEdit: "Өзгерту", tAddBm: "Бетбелгі қосу", tBookmarks: "Бетбелгілер", tName: "Атауы", tAddress: "Мекенжай",
+  nextA: "Көшірілді. Енді Chrome-да ⋮ → ☆ бас.", nextI: "Көшірілді. Енді төмендегі ⬆ батырмасын бас.",
+  storeTitle: "Бір басумен орнату", storeBtn: b => b + " үшін орнату", storeNote: "Орнатқан соң Platonus-қа кірген сайын панель өздігінен шығады.",
+  orBookmark: "Немесе бетбелгі", dA: "Бетбелгі · кез келген браузерде, тегін",
+  barKeys: { chrome: "Бетбелгілер жолағы көрінбесе, <span class='k'>Ctrl</span> + <span class='k'>Shift</span> + <span class='k'>B</span> бас.",
+             edge: "Таңдаулылар жолағы көрінбесе, <span class='k'>Ctrl</span> + <span class='k'>Shift</span> + <span class='k'>B</span> бас.",
+             yandex: "Бетбелгілер жолағы көрінбесе, <span class='k'>Ctrl</span> + <span class='k'>Shift</span> + <span class='k'>B</span> бас.",
+             opera: "Бетбелгілер жолағын қос: <b>Баптаулар → Бетбелгілер жолағын көрсету</b>.",
+             firefox: "Бетбелгілер жолағы көрінбесе, <span class='k'>Ctrl</span> + <span class='k'>Shift</span> + <span class='k'>B</span> бас." },
+  dB: "Кеңейтімді қолмен орнату (тәжірибелі қолданушыларға)"
+});
+Object.assign(T.ru, {
+  tBookmarked: "Закладка добавлена", tEdit: "Изменить", tAddBm: "Добавить закладку", tBookmarks: "Закладки", tName: "Название", tAddress: "Адрес",
+  nextA: "Скопировано. Теперь в Chrome нажми ⋮ → ☆.", nextI: "Скопировано. Теперь нажми ⬆ внизу.",
+  storeTitle: "Установка в один клик", storeBtn: b => "Установить для " + b, storeNote: "После установки панель появляется сама при каждом входе в Platonus.",
+  orBookmark: "Или закладка", dA: "Закладка · в любом браузере, бесплатно",
+  barKeys: { chrome: "Если панели закладок не видно, нажми <span class='k'>Ctrl</span> + <span class='k'>Shift</span> + <span class='k'>B</span>.",
+             edge: "Если панели избранного не видно, нажми <span class='k'>Ctrl</span> + <span class='k'>Shift</span> + <span class='k'>B</span>.",
+             yandex: "Если панели закладок не видно, нажми <span class='k'>Ctrl</span> + <span class='k'>Shift</span> + <span class='k'>B</span>.",
+             opera: "Включи панель закладок: <b>Настройки → Показывать панель закладок</b>.",
+             firefox: "Если панели закладок не видно, нажми <span class='k'>Ctrl</span> + <span class='k'>Shift</span> + <span class='k'>B</span>." },
+  dB: "Установить расширение вручную (для опытных)"
+});
+Object.assign(T.en, {
+  tBookmarked: "Bookmarked", tEdit: "Edit", tAddBm: "Add Bookmark", tBookmarks: "Bookmarks", tName: "Name", tAddress: "Address",
+  nextA: "Copied. Now tap ⋮ → ☆ in Chrome.", nextI: "Copied. Now tap ⬆ at the bottom.",
+  storeTitle: "One-click install", storeBtn: b => "Install for " + b, storeNote: "After installing, the panel appears by itself every time you open Platonus.",
+  orBookmark: "Or a bookmark", dA: "Bookmark · any browser, free",
+  barKeys: { chrome: "If the bookmarks bar is hidden, press <span class='k'>Ctrl</span> + <span class='k'>Shift</span> + <span class='k'>B</span>.",
+             edge: "If the favorites bar is hidden, press <span class='k'>Ctrl</span> + <span class='k'>Shift</span> + <span class='k'>B</span>.",
+             yandex: "If the bookmarks bar is hidden, press <span class='k'>Ctrl</span> + <span class='k'>Shift</span> + <span class='k'>B</span>.",
+             opera: "Turn on the bookmarks bar: <b>Settings → Show bookmarks bar</b>.",
+             firefox: "If the bookmarks bar is hidden, press <span class='k'>Ctrl</span> + <span class='k'>Shift</span> + <span class='k'>B</span>." },
+  dB: "Install the extension manually (advanced)"
+});
+
+// ---- Illustrations (simple drawings of the browser UI, labels follow the language) ----
+const C = { bg: "#17161f", bar: "#24222f", bar2: "#2e2b3c", line: "#3a3750", text: "#e9e8f2", mute: "#8f8ca6", acc: "#7c5cff" };
+const ring = (x, y, w, h, r = 10) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="${C.acc}" stroke-width="3"/><rect x="${x - 4}" y="${y - 4}" width="${w + 8}" height="${h + 8}" rx="${r + 4}" fill="none" stroke="${C.acc}" stroke-opacity=".3" stroke-width="3"/>`;
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" fill="${o.c || C.text}" font-size="${o.s || 13}" font-weight="${o.w || 500}" font-family="Inter,system-ui,sans-serif"${o.a ? ` text-anchor="${o.a}"` : ""}>${s}</text>`;
+const svg = (h, body) => `<svg viewBox="0 0 340 ${h}" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="${h}" rx="14" fill="${C.bg}"/>${body}</svg>`;
+const addr = (y, s) => `<rect x="14" y="${y}" width="262" height="34" rx="17" fill="${C.bar2}"/>${txt(32, y + 22, s, { c: C.mute })}`;
+const hand = (x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="${C.acc}" fill-opacity=".35"/><circle cx="${x}" cy="${y}" r="4" fill="#fff"/>`;
+
+const ILL = {
+  aMenu: t => svg(176, addr(14, "edu.enu.kz") + txt(306, 37, "⋮", { s: 22, w: 700, a: "middle" }) + ring(292, 16, 28, 30, 8) +
+    `<rect x="150" y="60" width="176" height="104" rx="12" fill="${C.bar}"/>` +
+    ["→", "☆", "↓", "ⓘ", "↻"].map((g, i) => txt(170 + i * 34, 90, g, { s: 18, a: "middle", c: i === 1 ? "#fff" : C.mute })).join("") +
+    ring(187, 70, 34, 30, 8) + hand(204, 86) +
+    `<rect x="166" y="112" width="140" height="8" rx="4" fill="${C.line}"/><rect x="166" y="134" width="110" height="8" rx="4" fill="${C.line}"/>`),
+  aEdit: t => svg(206, `<rect x="14" y="14" width="312" height="44" rx="10" fill="${C.bar2}"/>` + txt(30, 41, t.tBookmarked) + txt(306, 41, t.tEdit, { c: "#b9a8ff", w: 700, a: "end" }) +
+    ring(228, 20, 86, 32, 8) +
+    txt(18, 88, t.tName, { s: 11, c: C.mute }) + `<rect x="14" y="94" width="312" height="34" rx="8" fill="${C.bar}"/>` + txt(26, 116, "Grades+", { w: 700 }) +
+    txt(18, 150, "URL", { s: 11, c: C.mute }) + `<rect x="14" y="156" width="312" height="34" rx="8" fill="${C.bar}"/>` + txt(26, 178, "javascript:(function(){var s=…", { s: 12, c: "#cfc6ff" }) +
+    ring(14, 156, 312, 34, 8)),
+  aUse: t => svg(130, addr(14, "") + txt(32, 36, "Grades", { w: 600 }) + `<rect x="84" y="22" width="2" height="18" fill="${C.acc}"/>` +
+    `<rect x="14" y="60" width="312" height="56" rx="10" fill="${C.bar}"/>` + txt(36, 85, "☆", { s: 16, c: "#ffd166" }) + txt(58, 84, "Grades+", { w: 700 }) + txt(58, 103, "javascript:(function(){…", { s: 11, c: C.mute }) +
+    ring(14, 60, 312, 56, 10) + hand(250, 88)),
+  iShare: t => svg(196, `<rect x="14" y="14" width="312" height="70" rx="12" fill="${C.bar}"/>` + txt(170, 40, "edu.enu.kz", { c: C.mute, a: "middle" }) +
+    ["‹", "›", "⬆", "▭", "⧉"].map((g, i) => txt(46 + i * 62, 72, g, { s: 20, a: "middle", c: i === 2 ? "#fff" : C.mute })).join("") + ring(152, 50, 36, 30, 8) + hand(170, 66) +
+    `<rect x="14" y="100" width="312" height="82" rx="12" fill="${C.bar2}"/>` + txt(30, 132, "▢  " + t.tAddBm, { w: 600 }) + ring(20, 110, 300, 32, 8) +
+    `<rect x="30" y="158" width="150" height="8" rx="4" fill="${C.line}"/>`),
+  iEdit: t => svg(206, `<rect x="14" y="14" width="312" height="44" rx="10" fill="${C.bar}"/>` + txt(30, 41, t.tBookmarks, { w: 700 }) + txt(306, 41, t.tEdit, { c: "#b9a8ff", w: 700, a: "end" }) +
+    ring(250, 20, 66, 32, 8) +
+    txt(18, 88, t.tName, { s: 11, c: C.mute }) + `<rect x="14" y="94" width="312" height="34" rx="8" fill="${C.bar2}"/>` + txt(26, 116, "Grades+", { w: 700 }) +
+    txt(18, 150, t.tAddress, { s: 11, c: C.mute }) + `<rect x="14" y="156" width="312" height="34" rx="8" fill="${C.bar2}"/>` + txt(26, 178, "javascript:(function(){var s=…", { s: 12, c: "#cfc6ff" }) +
+    ring(14, 156, 312, 34, 8)),
+  iUse: t => svg(170, `<rect x="14" y="14" width="312" height="80" rx="12" fill="${C.bar}"/>` + txt(30, 44, t.tBookmarks, { w: 700 }) +
+    `<rect x="24" y="56" width="292" height="30" rx="8" fill="${C.bar2}"/>` + txt(40, 76, "☆  Grades+", { w: 700 }) + ring(24, 56, 292, 30, 8) + hand(270, 71) +
+    `<rect x="14" y="108" width="312" height="48" rx="12" fill="${C.bar}"/>` +
+    ["‹", "›", "⬆", "▭", "⧉"].map((g, i) => txt(46 + i * 62, 138, g, { s: 20, a: "middle", c: i === 3 ? "#fff" : C.mute })).join("") + ring(214, 116, 36, 30, 8)),
+  dDrag: t => svg(170, `<rect x="14" y="14" width="312" height="142" rx="10" fill="${C.bar}"/>` +
+    `<circle cx="30" cy="28" r="4" fill="#ff5f57"/><circle cx="44" cy="28" r="4" fill="#febc2e"/><circle cx="58" cy="28" r="4" fill="#28c840"/>` +
+    `<rect x="24" y="40" width="292" height="22" rx="11" fill="${C.bar2}"/>` + txt(38, 55, "nura1ievkrn.github.io/grades-plus", { s: 10, c: C.mute }) +
+    `<rect x="24" y="68" width="292" height="20" rx="4" fill="${C.bg}" stroke="${C.acc}" stroke-dasharray="5 4" stroke-width="2"/>` +
+    `<rect x="58" y="72" width="70" height="12" rx="6" fill="${C.acc}" fill-opacity=".35"/>` + txt(93, 82, "Grades+", { s: 9, w: 700, a: "middle" }) +
+    `<rect x="150" y="116" width="86" height="28" rx="8" fill="${C.acc}"/>` + txt(193, 135, "Grades+", { s: 12, w: 700, a: "middle", c: "#fff" }) +
+    `<path d="M190 112 C 180 96, 120 104, 100 90" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M98 86 l10 0 l-4 9 z" fill="#fff"/>` + hand(222, 140)),
+  dUse: t => svg(170, `<rect x="14" y="14" width="312" height="142" rx="10" fill="${C.bar}"/>` +
+    `<rect x="24" y="24" width="292" height="22" rx="11" fill="${C.bar2}"/>` + txt(38, 39, "edu.enu.kz/current_progress", { s: 10, c: C.mute }) +
+    `<rect x="24" y="52" width="292" height="20" rx="4" fill="${C.bg}"/>` + `<rect x="32" y="56" width="62" height="12" rx="6" fill="${C.acc}"/>` + txt(63, 66, "Grades+", { s: 9, w: 700, a: "middle", c: "#fff" }) +
+    ring(30, 54, 66, 16, 7) + hand(100, 70) +
+    `<rect x="24" y="80" width="292" height="30" rx="6" fill="#f4f2ff"/><rect x="24" y="80" width="4" height="30" fill="${C.acc}"/>` + txt(36, 99, "Grades+", { s: 11, w: 700, c: "#5b3fd0" }) +
+    [0, 1].map(i => `<rect x="24" y="${118 + i * 16}" width="292" height="10" rx="3" fill="${C.line}"/>`).join(""))
+};
+function drawIll() {
+  const t = T[lang];
+  document.querySelectorAll("[data-ill]").forEach(f => { f.innerHTML = ILL[f.dataset.ill](t); });
+  document.getElementById("d1").innerHTML = t.barKeys[BROWSER] || t.barKeys.chrome;
+  const link = storeFor(BROWSER), box = document.getElementById("storebox");
+  box.hidden = !link;
+  if (link) { const b = document.getElementById("storeBtn"); b.href = link; b.textContent = t.storeBtn(BROWSER_NAME[BROWSER]); }
+}
+
+
 function render() {
   const t = T[lang];
   document.documentElement.lang = lang;
@@ -290,9 +409,10 @@ function render() {
   document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.d === tab));
   document.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== tab);
-  const dn = device === "desktop" ? DEV_NAMES.desktop[lang] : DEV_NAMES[device];
+  const dn = device === "desktop" ? DEV_NAMES.desktop[lang] + " · " + BROWSER_NAME[BROWSER] : DEV_NAMES[device];
   document.getElementById("detected").textContent = t.det(dn);
   document.title = "Grades+ — " + t.h1;
+  drawIll();
 }
 
 document.querySelectorAll(".code").forEach(c => c.value = LOADER);
@@ -312,13 +432,13 @@ document.getElementById("tabs").addEventListener("click", e => {
 function toast(msg) {
   const el = document.getElementById("toast");
   el.textContent = msg; el.classList.add("show");
-  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2200);
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 3500);
 }
 async function copy(btn) {
   const ta = btn.parentElement.querySelector("textarea");
   try { await navigator.clipboard.writeText(LOADER); }
   catch { ta.focus(); ta.select(); ta.setSelectionRange(0, LOADER.length); document.execCommand("copy"); }
-  toast(T[lang].copied);
+  toast(T[lang][btn.dataset.next] || T[lang].copied);
 }
 document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => copy(b)));
 
