@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grades+ — емтиханнан неше балл керек?</title>
+<meta name="description" content="Platonus журналына арналған бейресми көмекші: емтихан балы, допуск, стипендия радары. Тегін, парольсіз, ашық код.">
+<link rel="icon" href="icon.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--card:#14131d;--line:#262438;--text:#ececf3;--muted:#9a98ad;--accent:#7c5cff;--accent2:#22d3ee;--ok:#3ecf8e}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.glow{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:-1}
+.g1{width:520px;height:520px;right:-200px;top:-220px;background:#4b2fd0;opacity:.45}
+.g2{width:460px;height:460px;left:-220px;bottom:-260px;background:#0e6e78;opacity:.35}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none}
+.badge{width:34px;height:28px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff}
+.langs{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.langs button{border:0;background:none;color:var(--muted);font:600 13px inherit;font-family:inherit;padding:6px 10px;border-radius:7px;cursor:pointer}
+.langs button.on{background:var(--accent);color:#fff}
+.hero{padding:40px 0 28px}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.08;letter-spacing:-.02em;font-weight:750}
+.lead{margin-top:16px;font-size:clamp(16px,2.6vw,19px);color:var(--muted);max-width:620px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#cfcde0}
+.chip b{color:var(--ok)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;font:600 15px inherit;font-family:inherit;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#6a49f5}
+section{margin:30px 0}
+h2{font-size:24px;letter-spacing:-.01em;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.tabs{display:flex;gap:4px;background:#0f0e17;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:none;color:var(--muted);font:600 14px inherit;font-family:inherit;padding:10px 6px;border-radius:9px;cursor:pointer}
+.tabs button.on{background:var(--accent);color:#fff}
+.detected{font-size:13px;color:var(--muted);margin:-6px 0 14px}
+ol.steps{list-style:none;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 18px 44px}
+ol.steps>li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:rgba(124,92,255,.18);color:#c9bcff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+ol.steps>li:last-child{padding-bottom:0}
+.steps b{color:#fff}
+.k{display:inline-block;padding:1px 7px;border-radius:6px;background:#22202f;border:1px solid var(--line);font-size:13px;font-weight:600;white-space:nowrap}
+.copyrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.copyrow textarea{flex:1 1 220px;min-height:46px;resize:none;background:#0f0e17;color:#b9b6cc;border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.drag{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;cursor:grab;margin-top:10px;border:2px dashed rgba(255,255,255,.35)}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.sub{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#c9bcff;margin:22px 0 12px}
+.sub:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.feat h3{font-size:16px;margin-bottom:4px}
+.feat p{font-size:14px;color:var(--muted)}
+.ok{color:var(--ok);font-weight:700}
+footer{padding:30px 0 40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:40px}
+footer a{color:#c9bcff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;font-weight:600;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><span class="badge">G+</span>Grades+</a>
+    <div class="langs" id="langs">
+      <button data-l="kk">KAZ</button><button data-l="ru">RU</button><button data-l="en">EN</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1 data-t="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="chips">
+      <span class="chip" data-t="chip1"></span><span class="chip" data-t="chip2"></span><span class="chip" data-t="chip3"></span><span class="chip" data-t="chip4"></span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="#install" data-t="ctaInstall"></a>
+      <a class="btn" href="demo/current.html" data-t="ctaDemo"></a>
+    </div>
+  </div>
+
+  <section id="install">
+    <h2 data-t="installTitle"></h2>
+    <div class="card">
+      <div class="tabs" id="tabs">
+        <button data-d="android">Android</button><button data-d="ios">iPhone</button><button data-d="desktop" data-t="tabDesktop"></button>
+      </div>
+      <p class="detected" id="detected"></p>
+
+      <!-- ANDROID -->
+      <div data-panel="android">
+        <div class="sub" data-t="once"></div>
+        <ol class="steps">
+          <li><span data-t="a1"></span>
+            <div class="copyrow"><textarea readonly class="code"></textarea><button class="btn primary copy" data-t="copy"></button></div></li>
+          <li data-t="a2"></li>
+          <li data-t="a3"></li>
+        </ol>
+        <div class="sub" data-t="daily"></div>
+        <ol class="steps"><li data-t="u1"></li><li data-t="aU2"></li></ol>
+      </div>
+
+      <!-- IPHONE -->
+      <div data-panel="ios" hidden>
+        <div class="sub" data-t="once"></div>
+        <ol class="steps">
+          <li><span data-t="i1"></span>
+            <div class="copyrow"><textarea readonly class="code"></textarea><button class="btn primary copy" data-t="copy"></button></div></li>
+          <li data-t="i2"></li>
+          <li data-t="i3"></li>
+        </ol>
+        <div class="sub" data-t="daily"></div>
+        <ol class="steps"><li data-t="u1"></li><li data-t="iU2"></li></ol>
+      </div>
+
+      <!-- DESKTOP -->
+      <div data-panel="desktop" hidden>
+        <div class="sub" data-t="dA"></div>
+        <ol class="steps">
+          <li data-t="d1"></li>
+          <li><span data-t="d2"></span><br><a class="drag" id="drag" href="#">Grades+</a></li>
+          <li data-t="d3"></li>
+        </ol>
+        <div class="sub" data-t="dB"></div>
+        <ol class="steps">
+          <li><span data-t="e1"></span><div class="copyrow"><a class="btn" href="https://github.com/nura1ievkrn/grades-plus/releases/latest/download/grades-plus-chrome.zip" data-t="download"></a></div></li>
+          <li data-t="e2"></li>
+          <li data-t="e3"></li>
+          <li data-t="e4"></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="whatTitle"></h2>
+    <div class="grid">
+      <div class="card feat"><h3 data-t="f1h"></h3><p data-t="f1p"></p></div>
+      <div class="card feat"><h3 data-t="f2h"></h3><p data-t="f2p"></p></div>
+      <div class="card feat"><h3 data-t="f3h"></h3><p data-t="f3p"></p></div>
+      <div class="card feat"><h3 data-t="f4h"></h3><p data-t="f4p"></p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="privTitle"></h2>
+    <div class="card"><p data-t="privP"></p></div>
+  </section>
+
+  <footer>
+    <p data-t="disclaimer"></p>
+    <p style="margin-top:8px"><a href="https://github.com/nura1ievkrn/grades-plus" data-t="source"></a> · <a href="https://nura1ievkrn.github.io" data-t="author"></a></p>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const LOADER = "javascript:(function(){var s=document.createElement('script');s.src='https://nura1ievkrn.github.io/grades-plus/app/grades-plus.js?v='+Date.now();s.onerror=function(){alert('Grades+: not loaded. Try again or use a computer.')};document.body.appendChild(s)})();";
+
+const T = {
+kk: {
+  h1: "Емтиханнан неше балл керек?",
+  lead: "Grades+ Platonus журналының үстіне панель қосады: әр пән бойынша емтихан балы, допуск болжамы, стипендия радары және әр бағаның құны.",
+  chip1: "<b>Тегін</b>", chip2: "Парольсіз", chip3: "Телефон мен компьютер", chip4: "Ашық код",
+  ctaInstall: "Орнату", ctaDemo: "Демоны көру",
+  installTitle: "Орнату", tabDesktop: "Компьютер",
+  det: d => "Құрылғың анықталды: " + d + ". Басқасын жоғарыдан таңда.",
+  once: "Бір рет баптау · 1 минут", daily: "Күнделікті қолдану",
+  copy: "Көшіру", copied: "Көшірілді",
+  a1: "Мына кодты <b>көшір</b>:",
+  a2: "Chrome-да оң жақ жоғарыдағы <span class='k'>⋮</span> → <span class='k'>☆</span> бас. Төменде «Бетбелгі қосылды» шыққанда <b>«Өзгерту»</b> (Изменить) бас.",
+  a3: "Атауына <b>Grades+</b> деп жаз. Мекенжай (URL) жолын толық өшіріп, көшірген кодты қой. <b>Сақта.</b>",
+  u1: "Platonus-қа кіріп, <b>«Ағымдағы үлгерім»</b> бетін аш.",
+  aU2: "Мекенжай жолына <b>Grades</b> деп жаз да, шыққан <span class='k'>☆ Grades+</span> бетбелгісін бас. Панель журналдың үстінде шығады.",
+  i1: "Мына кодты <b>көшір</b>:",
+  i2: "Safari-де <span class='k'>Бөлісу ⬆</span> → <b>«Бетбелгі қосу»</b> → <b>Сақтау</b>.",
+  i3: "<span class='k'>Бетбелгілер</span> → <b>Өзгерту</b> → жаңа бетбелгіні бас. Атауына <b>Grades+</b> деп жаз, мекенжайды өшіріп, көшірген кодты қой. <b>Дайын.</b>",
+  iU2: "<span class='k'>Бетбелгілер</span> → <b>Grades+</b> бас. Панель журналдың үстінде шығады.",
+  dA: "Ең оңай жол: бетбелгі", dB: "Немесе кеңейтім (әр кірген сайын өзі қосылады)",
+  d1: "Бетбелгілер жолағы көрінбесе, <span class='k'>Ctrl</span> + <span class='k'>Shift</span> + <span class='k'>B</span> бас.",
+  d2: "Мына батырманы тінтуірмен <b>бетбелгілер жолағына сүйреп апар</b>:",
+  d3: "Platonus-та <b>«Ағымдағы үлгерім»</b> бетін ашып, жолақтағы <b>Grades+</b> батырмасын бас.",
+  dragHint: "Басудың орнына бетбелгілер жолағына сүйреп апар",
+  e1: "Кеңейтімді жүктеп ал да, архивті аш (оң жақ батырма → «Извлечь все»):", download: "Кеңейтімді жүктеу (.zip)",
+  e2: "Мекенжай жолына <span class='k'>chrome://extensions</span> (Edge: <span class='k'>edge://extensions</span>) деп жаз.",
+  e3: "<b>«Режим разработчика»</b> қосқышын қос.",
+  e4: "<b>«Загрузить распакованное расширение»</b> → архивтен шыққан папканы таңда. Папканы өшірме.",
+  whatTitle: "Не көрсетеді",
+  f1h: "Емтихан мақсаттары", f1p: "A, A−, B+ … D үшін кепілді балл және Platonus дөңгелектегенде ғана жететін шекаралық балл.",
+  f2h: "Стипендия радары", f2p: "70+ немесе 90+ мақсатына қай пән қауіпсіз, қайсысы ең қауіпті.",
+  f3h: "Бір бағаның құны", f3p: "Қай төмен баға немесе «жоқ» нәтижеңе ең көп әсер етеді.",
+  f4h: "Сессия нәтижесі", f4p: "Есеп Platonus-тағы нақты бағамен қатар: тексерілген семестрде 7 пәннің 7-уі дәл сәйкес.",
+  privTitle: "Пароліңді көрмейміз",
+  privP: "Grades+ тек сенің браузеріңде, сен ашқан журнал бетінде жұмыс істейді. Логин мен пароль оқылмайды, бағаларың ешқандай серверге жіберілмейді. Біздің серверіміз жоқ. Код толығымен GitHub-та ашық.",
+  disclaimer: "Grades+ — студенттің бейресми жобасы. Platonus-қа да, университетке де қатысы жоқ. Маңызды шешім алдында университет ережесімен салыстыр.",
+  source: "Бастапқы код (GitHub)", author: "Авторы: Kayrali Nuraliyev"
+},
+ru: {
+  h1: "Сколько баллов нужно на экзамене?",
+  lead: "Grades+ добавляет панель над журналом Platonus: баллы на экзамен по каждой дисциплине, прогноз допуска, радар стипендии и цена каждой оценки.",
+  chip1: "<b>Бесплатно</b>", chip2: "Без пароля", chip3: "Телефон и компьютер", chip4: "Открытый код",
+  ctaInstall: "Установить", ctaDemo: "Смотреть демо",
+  installTitle: "Установка", tabDesktop: "Компьютер",
+  det: d => "Определено устройство: " + d + ". Можно выбрать другое выше.",
+  once: "Настройка один раз · 1 минута", daily: "Каждый день",
+  copy: "Копировать", copied: "Скопировано",
+  a1: "<b>Скопируй</b> этот код:",
+  a2: "В Chrome нажми <span class='k'>⋮</span> справа вверху → <span class='k'>☆</span>. Когда внизу появится «Закладка добавлена», нажми <b>«Изменить»</b>.",
+  a3: "Название: <b>Grades+</b>. В поле адреса (URL) всё сотри и вставь скопированный код. <b>Сохрани.</b>",
+  u1: "Зайди в Platonus и открой <b>«Текущая успеваемость»</b>.",
+  aU2: "В адресной строке набери <b>Grades</b> и нажми закладку <span class='k'>☆ Grades+</span>. Панель появится над журналом.",
+  i1: "<b>Скопируй</b> этот код:",
+  i2: "В Safari: <span class='k'>Поделиться ⬆</span> → <b>«Добавить закладку»</b> → <b>Сохранить</b>.",
+  i3: "<span class='k'>Закладки</span> → <b>Изменить</b> → нажми новую закладку. Название: <b>Grades+</b>, адрес сотри и вставь скопированный код. <b>Готово.</b>",
+  iU2: "<span class='k'>Закладки</span> → <b>Grades+</b>. Панель появится над журналом.",
+  dA: "Самый простой способ: закладка", dB: "Или расширение (включается само)",
+  d1: "Если панели закладок не видно, нажми <span class='k'>Ctrl</span> + <span class='k'>Shift</span> + <span class='k'>B</span>.",
+  d2: "<b>Перетащи</b> эту кнопку мышкой на панель закладок:",
+  d3: "Открой в Platonus <b>«Текущая успеваемость»</b> и нажми <b>Grades+</b> на панели закладок.",
+  dragHint: "Не нажимай, а перетащи на панель закладок",
+  e1: "Скачай расширение и распакуй архив (правый клик → «Извлечь все»):", download: "Скачать расширение (.zip)",
+  e2: "Открой <span class='k'>chrome://extensions</span> (Edge: <span class='k'>edge://extensions</span>).",
+  e3: "Включи <b>«Режим разработчика»</b>.",
+  e4: "<b>«Загрузить распакованное расширение»</b> → выбери распакованную папку. Не удаляй её.",
+  whatTitle: "Что показывает",
+  f1h: "Цели на экзамен", f1p: "Гарантированный балл для A, A−, B+ … D и граничный балл, которого хватит только при округлении Platonus.",
+  f2h: "Радар стипендии", f2p: "Какие дисциплины в безопасности для 70+ или 90+, а какая самая рискованная.",
+  f3h: "Цена одной оценки", f3p: "Какая низкая оценка или пропуск сильнее всего тянет вниз.",
+  f4h: "Итоги сессии", f4p: "Расчёт рядом с реальной оценкой Platonus: в проверенном семестре совпали 7 из 7 дисциплин.",
+  privTitle: "Мы не видим твой пароль",
+  privP: "Grades+ работает только в твоём браузере, на открытой тобой странице журнала. Логин и пароль не читаются, оценки никуда не отправляются. Своего сервера у нас нет. Весь код открыт на GitHub.",
+  disclaimer: "Grades+ — неофициальный студенческий проект, не связан с Platonus и университетом. Перед важными решениями сверяйся с правилами университета.",
+  source: "Исходный код (GitHub)", author: "Автор: Kayrali Nuraliyev"
+},
+en: {
+  h1: "What exam score do you need?",
+  lead: "Grades+ adds a panel above your Platonus gradebook: exam targets for every subject, admission forecast, stipend radar and the cost of every mark.",
+  chip1: "<b>Free</b>", chip2: "No password", chip3: "Phone and computer", chip4: "Open source",
+  ctaInstall: "Install", ctaDemo: "See the demo",
+  installTitle: "Install", tabDesktop: "Computer",
+  det: d => "Detected device: " + d + ". Pick another one above if needed.",
+  once: "One-time setup · 1 minute", daily: "Every day",
+  copy: "Copy", copied: "Copied",
+  a1: "<b>Copy</b> this code:",
+  a2: "In Chrome tap <span class='k'>⋮</span> (top right) → <span class='k'>☆</span>. When “Bookmarked” appears at the bottom, tap <b>Edit</b>.",
+  a3: "Name: <b>Grades+</b>. Clear the URL field and paste the copied code. <b>Save.</b>",
+  u1: "Log in to Platonus and open <b>Current progress</b>.",
+  aU2: "Type <b>Grades</b> in the address bar and tap the <span class='k'>☆ Grades+</span> bookmark. The panel appears above the gradebook.",
+  i1: "<b>Copy</b> this code:",
+  i2: "In Safari: <span class='k'>Share ⬆</span> → <b>Add Bookmark</b> → <b>Save</b>.",
+  i3: "<span class='k'>Bookmarks</span> → <b>Edit</b> → tap the new bookmark. Name: <b>Grades+</b>, clear the address and paste the code. <b>Done.</b>",
+  iU2: "<span class='k'>Bookmarks</span> → <b>Grades+</b>. The panel appears above the gradebook.",
+  dA: "Easiest: a bookmark", dB: "Or the extension (runs automatically)",
+  d1: "If the bookmarks bar is hidden, press <span class='k'>Ctrl</span> + <span class='k'>Shift</span> + <span class='k'>B</span>.",
+  d2: "<b>Drag</b> this button to the bookmarks bar:",
+  d3: "Open <b>Current progress</b> in Platonus and click <b>Grades+</b> in the bookmarks bar.",
+  dragHint: "Don't click it — drag it to the bookmarks bar",
+  e1: "Download the extension and extract the archive:", download: "Download extension (.zip)",
+  e2: "Open <span class='k'>chrome://extensions</span> (Edge: <span class='k'>edge://extensions</span>).",
+  e3: "Turn on <b>Developer mode</b>.",
+  e4: "<b>Load unpacked</b> → choose the extracted folder. Keep the folder.",
+  whatTitle: "What it shows",
+  f1h: "Exam targets", f1p: "Guaranteed score for A, A−, B+ … D, plus the borderline score that works only through Platonus rounding.",
+  f2h: "Stipend radar", f2p: "Which subjects are safe for 70+ or 90+, and which one is the riskiest.",
+  f3h: "Cost of a single mark", f3p: "Which low mark or absence hurts you most.",
+  f4h: "Session results", f4p: "The calculation next to the real Platonus grade: 7 of 7 subjects matched in a verified semester.",
+  privTitle: "We never see your password",
+  privP: "Grades+ runs only in your browser, on the gradebook page you open. It never reads your login or password and sends your grades nowhere. There is no server. All code is open on GitHub.",
+  disclaimer: "Grades+ is an unofficial student project, not affiliated with Platonus or the university. Check your university's rules before important decisions.",
+  source: "Source code (GitHub)", author: "Author: Kayrali Nuraliyev"
+}};
+
+const ua = navigator.userAgent;
+const device = /android/i.test(ua) ? "android" : (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) ? "ios" : "desktop";
+const DEV_NAMES = { android: "Android", ios: "iPhone / iPad", desktop: { kk: "компьютер", ru: "компьютер", en: "computer" } };
+let lang = (() => { try { return localStorage.getItem("gp-lang"); } catch { return null; } })()
+  || ((navigator.language || "").startsWith("ru") ? "ru" : (navigator.language || "").startsWith("kk") ? "kk" : (navigator.language || "").startsWith("en") ? "en" : "kk");
+let tab = device;
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { const v = t[el.dataset.t]; if (typeof v === "string") el.innerHTML = v; });
+  document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.d === tab));
+  document.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== tab);
+  const dn = device === "desktop" ? DEV_NAMES.desktop[lang] : DEV_NAMES[device];
+  document.getElementById("detected").textContent = t.det(dn);
+  document.title = "Grades+ — " + t.h1;
+}
+
+document.querySelectorAll(".code").forEach(c => c.value = LOADER);
+const drag = document.getElementById("drag");
+drag.setAttribute("href", LOADER);
+drag.addEventListener("click", e => { e.preventDefault(); toast(T[lang].dragHint); });
+
+document.getElementById("langs").addEventListener("click", e => {
+  const l = e.target.dataset.l; if (!l) return;
+  lang = l; try { localStorage.setItem("gp-lang", l); } catch {}
+  render();
+});
+document.getElementById("tabs").addEventListener("click", e => {
+  const d = e.target.dataset.d; if (!d) return; tab = d; render();
+});
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2200);
+}
+async function copy(btn) {
+  const ta = btn.parentElement.querySelector("textarea");
+  try { await navigator.clipboard.writeText(LOADER); }
+  catch { ta.focus(); ta.select(); ta.setSelectionRange(0, LOADER.length); document.execCommand("copy"); }
+  toast(T[lang].copied);
+}
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => copy(b)));
+
+render();
+</script>
+</body>
+</html>

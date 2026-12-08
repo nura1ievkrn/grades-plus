@@ -1,0 +1,105 @@
+/* =====================================================
+   panel.css — Grades+ панелінің дизайны
+   Барлық класс атаулары "pp-" деп басталады,
+   Platonus-тың өз стильдерімен шатаспау үшін.
+   ===================================================== */
+
+.pp-panel {
+  margin: 0 0 20px;
+  padding: 18px 20px;
+  border: 1px solid #e3e1f5;
+  border-left: 4px solid #7c5cff;
+  border-radius: 0;
+  background: #faf9ff;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1f1d2b;
+}
+.pp-header { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+.pp-title { font-size: 16px; color: #5b3df5; }
+.pp-sub { font-size: 13px; color: #6b6880; }
+
+.pp-scroll { overflow-x: auto; max-width: 100%; }
+.pp-table { border-collapse: collapse; width: 100%; min-width: 1000px; font-size: 14px; background: #fff; }
+.pp-table th, .pp-table td {
+  border: 1px solid #ebe9f5; padding: 10px 12px; text-align: center; white-space: nowrap;
+}
+.pp-table th { background: #f1eefe; color: #3c3489; font-weight: 600; white-space: normal; }
+.pp-table td.pp-name { text-align: left; white-space: normal; min-width: 240px; }
+.pp-panel { max-width: 100%; box-sizing: border-box; }
+.pp-muted { color: #9a97ad; }
+.pp-tk2 strong { color: #3c3489; }
+.pp-adm { font-weight: 600; }
+
+.pp-input {
+  width: 58px; padding: 3px 4px; text-align: center; font: inherit;
+  border: 1px dashed #a99cf5; border-radius: 4px; background: #fff;
+}
+.pp-input:focus { outline: 2px solid #7c5cff; border-style: solid; }
+
+.pp-easy { background: #e7f6ec; color: #1d6b3a; }
+.pp-mid  { background: #fff4dc; color: #8a5a00; }
+.pp-hard { background: #fde8e8; color: #9b2c2c; }
+.pp-na   { color: #b5b3c4; }
+.pp-warn { background: #fde8e8; color: #9b2c2c; }
+
+.pp-note { margin: 10px 0 0; font-size: 12px; color: #6b6880; line-height: 1.5; }
+
+.pp-rk2 { white-space: nowrap; }
+.pp-switch {
+  display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; cursor: pointer;
+  font-size: 12px; color: #5b3df5; user-select: none;
+}
+.pp-switch input { accent-color: #7c5cff; cursor: pointer; margin: 0; }
+.pp-input:disabled { background: #f1eefe; border-style: solid; color: #3c3489; }
+.pp-r2 { font-weight: 600; color: #3c3489; }
+
+/* Режимдер және тіл ауыстырғыш */
+.pp-controls { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+.pp-section { margin: 18px 0 8px; font-size: 14px; color: #3c3489; }
+.pp-letter { font-weight: 700; color: #3c3489; }
+.pp-modes { display: inline-flex; padding: 3px; gap: 2px; background: #fff; border: 1px solid #e3e1f5; border-radius: 8px; }
+.pp-mode { font: 600 12px system-ui, sans-serif; color: #6b6880; background: none; border: none; border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+.pp-mode:hover { color: #3c3489; }
+.pp-mode-on { background: #7c5cff; color: #fff; }
+.pp-mode-on:hover { color: #fff; }
+
+/* Хабарламалар */
+.pp-banner { margin: 0 0 12px; padding: 10px 14px; font-size: 13px; line-height: 1.5; background: #f1eefe; color: #3c3489; border-radius: 6px; }
+.pp-banner-ok { background: #e7f6ec; color: #1d6b3a; }
+.pp-banner-warn { background: #fff4dc; color: #8a5a00; }
+.pp-banner-new { background: #e6f4ff; color: #0c447c; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pp-btn { margin-left: auto; font: 600 12px system-ui, sans-serif; padding: 5px 12px; cursor: pointer; color: #fff; background: #378add; border: none; border-radius: 5px; }
+.pp-new-cell { outline: 3px solid #378add !important; outline-offset: -3px; }
+
+/* Стипендия радары */
+.pp-radar { margin: 0 0 12px; padding: 12px 14px; font-size: 14px; border-radius: 6px; }
+.pp-radar-ok { background: #e7f6ec; color: #1d6b3a; }
+.pp-radar-bad { background: #fde8e8; color: #9b2c2c; }
+.pp-status { font-weight: 600; }
+
+/* «Жоқ» бағаны */
+.pp-abs { color: #9b2c2c; font-weight: 600; }
+
+/* Бір бағаның құны */
+.pp-costs { margin-top: 16px; padding: 14px 16px; background: #fff; border: 1px solid #ebe9f5; border-radius: 6px; }
+.pp-costs h4 { margin: 0 0 4px; font-size: 14px; color: #3c3489; }
+.pp-hint { margin: 0 0 10px; font-size: 12px; color: #6b6880; }
+.pp-costs ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.8; }
+.pp-tag { display: inline-block; margin-left: 8px; padding: 0 8px; font-size: 11px; line-height: 18px; border-radius: 9px; background: #e7f6ec; color: #1d6b3a; }
+.pp-tag-muted { background: #f1efe8; color: #6b6880; }
+
+@media (max-width: 720px) {
+  .pp-panel { padding: 14px 12px; }
+  .pp-controls { margin-left: 0; width: 100%; }
+  .pp-modes { width: 100%; }
+  .pp-langs { width: auto; }
+  .pp-mode { flex: 1; padding: 7px 6px; }
+  .pp-table td.pp-name { min-width: 150px; }
+}
+
+.pp-select {
+  margin-left: 6px; padding: 3px 4px; max-width: 150px; font: 12px system-ui, sans-serif;
+  color: #3c3489; background: #f1eefe; border: 1px solid #d9d2fb; border-radius: 4px; cursor: pointer;
+}
+
+.pp-edge { margin-left: 2px; font-size: 11px; font-weight: 400; opacity: .6; }

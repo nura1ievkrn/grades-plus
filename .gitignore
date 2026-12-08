@@ -1,0 +1,7 @@
+# Жеке бағалар бар файлдар GitHub-қа кетпесін
+gradebook*.html
+gradebook*.txt
+test-page*.html
+*.zip
+node_modules/
+dist/
