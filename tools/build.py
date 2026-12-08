@@ -4,6 +4,7 @@
   dist/grades-plus-firefox-<нұсқа>.zip  — Firefox Add-ons (компьютер және Android)
   dist/grades-plus-chrome.zip, -firefox.zip — нұсқасыз атаулар (сайттағы "latest/download" сілтемесі үшін)
   docs/demo/*.js, *.css                  — анонимді демо-журналға арналған скрипттер (GitHub Pages)
+  docs/download/grades-plus-*.zip         — сайттан тікелей жүктеуге арналған көшірме
   docs/app/grades-plus.js                — бетбелгі (bookmarklet) нұсқасы: телефон мен кез келген браузер
 Іске қосу:  python tools/build.py
 """
@@ -21,6 +22,8 @@ def build(name, manifest):
         for f in FILES:
             z.write(os.path.join(ROOT, f), f)
     shutil.copy(path, os.path.join(ROOT, "dist", f"grades-plus-{name}.zip"))
+    os.makedirs(os.path.join(ROOT, "docs", "download"), exist_ok=True)
+    shutil.copy(path, os.path.join(ROOT, "docs", "download", f"grades-plus-{name}.zip"))
     print("✓", os.path.relpath(path, ROOT))
 
 base = json.load(open(os.path.join(ROOT, "manifest.json"), encoding="utf-8"))
