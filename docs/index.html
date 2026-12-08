@@ -141,7 +141,7 @@ details.more summary{cursor:pointer;color:#c9bcff;font-weight:600;font-size:14px
         <details class="more">
           <summary data-t="dB"></summary>
           <ol class="steps">
-            <li><span data-t="e1"></span><div class="copyrow"><a class="btn" href="download/grades-plus-chrome.zip" data-t="download"></a></div></li>
+            <li><span data-t="e1"></span><div class="copyrow"><a class="btn" href="download/grades-plus-chrome.zip" data-goatcounter-click="download-zip" data-t="download"></a></div></li>
             <li data-t="e2"></li>
             <li data-t="e3"></li>
             <li data-t="e4"></li>
@@ -168,7 +168,7 @@ details.more summary{cursor:pointer;color:#c9bcff;font-weight:600;font-size:14px
 
   <footer>
     <p data-t="disclaimer"></p>
-    <p style="margin-top:8px"><a href="https://github.com/nura1ievkrn/grades-plus" data-t="source"></a> · <a href="https://nura1ievkrn.github.io" data-t="author"></a></p>
+    <p style="margin-top:8px"><a href="https://github.com/nura1ievkrn/grades-plus" data-t="source"></a> · <a href="https://github.com/nura1ievkrn/grades-plus/stargazers">⭐ GitHub</a> · <a href="https://nura1ievkrn.github.io" data-t="author"></a></p>
   </footer>
 </div>
 <div class="toast" id="toast"></div>
@@ -210,7 +210,7 @@ kk: {
   f3h: "Бір бағаның құны", f3p: "Қай төмен баға немесе «жоқ» нәтижеңе ең көп әсер етеді.",
   f4h: "Сессия нәтижесі", f4p: "Есеп Platonus-тағы нақты бағамен қатар: тексерілген семестрде 7 пәннің 7-уі дәл сәйкес.",
   privTitle: "Пароліңді көрмейміз",
-  privP: "Grades+ тек сенің браузеріңде, сен ашқан журнал бетінде жұмыс істейді. Логин мен пароль оқылмайды, бағаларың ешқандай серверге жіберілмейді. Біздің серверіміз жоқ. Код толығымен GitHub-та ашық.",
+  privP: "Grades+ тек сенің браузеріңде, сен ашқан журнал бетінде жұмыс істейді. Логин мен пароль оқылмайды, бағаларың ешқандай серверге жіберілмейді. Біздің серверіміз жоқ. Код толығымен GitHub-та ашық. Тек осы сайт кірулерді cookie-сіз, жасырын санайды (GoatCounter); Platonus ішінде ештеңе саналмайды.",
   disclaimer: "Grades+ — студенттің бейресми жобасы. Platonus-қа да, университетке де қатысы жоқ. Маңызды шешім алдында университет ережесімен салыстыр.",
   source: "Бастапқы код (GitHub)", author: "Авторы: Kayrali Nuraliyev"
 },
@@ -247,7 +247,7 @@ ru: {
   f3h: "Цена одной оценки", f3p: "Какая низкая оценка или пропуск сильнее всего тянет вниз.",
   f4h: "Итоги сессии", f4p: "Расчёт рядом с реальной оценкой Platonus: в проверенном семестре совпали 7 из 7 дисциплин.",
   privTitle: "Мы не видим твой пароль",
-  privP: "Grades+ работает только в твоём браузере, на открытой тобой странице журнала. Логин и пароль не читаются, оценки никуда не отправляются. Своего сервера у нас нет. Весь код открыт на GitHub.",
+  privP: "Grades+ работает только в твоём браузере, на открытой тобой странице журнала. Логин и пароль не читаются, оценки никуда не отправляются. Своего сервера у нас нет. Весь код открыт на GitHub. Только этот сайт анонимно считает посещения без cookie (GoatCounter); внутри Platonus ничего не считается.",
   disclaimer: "Grades+ — неофициальный студенческий проект, не связан с Platonus и университетом. Перед важными решениями сверяйся с правилами университета.",
   source: "Исходный код (GitHub)", author: "Автор: Kayrali Nuraliyev"
 },
@@ -284,7 +284,7 @@ en: {
   f3h: "Cost of a single mark", f3p: "Which low mark or absence hurts you most.",
   f4h: "Session results", f4p: "The calculation next to the real Platonus grade: 7 of 7 subjects matched in a verified semester.",
   privTitle: "We never see your password",
-  privP: "Grades+ runs only in your browser, on the gradebook page you open. It never reads your login or password and sends your grades nowhere. There is no server. All code is open on GitHub.",
+  privP: "Grades+ runs only in your browser, on the gradebook page you open. It never reads your login or password and sends your grades nowhere. There is no server. All code is open on GitHub. Only this website counts visits anonymously, without cookies (GoatCounter); nothing is counted inside Platonus.",
   disclaimer: "Grades+ is an unofficial student project, not affiliated with Platonus or the university. Check your university's rules before important decisions.",
   source: "Source code (GitHub)", author: "Author: Kayrali Nuraliyev"
 }};
@@ -439,10 +439,12 @@ async function copy(btn) {
   try { await navigator.clipboard.writeText(LOADER); }
   catch { ta.focus(); ta.select(); ta.setSelectionRange(0, LOADER.length); document.execCommand("copy"); }
   toast(T[lang][btn.dataset.next] || T[lang].copied);
+  try { window.goatcounter.count({ path: "copy-" + tab, event: true }); } catch {}
 }
 document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => copy(b)));
 
 render();
 </script>
+<script data-goatcounter="https://gradesplus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
